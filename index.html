@@ -156,6 +156,25 @@
                 window.open(`https://wa.me/918878888590?text=Withdraw! ID: ${localStorage.getItem('master_id')}, UPI: ${upi}, Amt: ₹${amt}`);
             }
         }
-    </script>
+    // --- Firebase Add Money Code Start ---
+var firebaseConfig = {
+  databaseURL: "https://master-777-db-4f9b6-default-rtdb.firebaseio.com/"
+};
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+var database = firebase.database();
+
+database.ref('users/player1/balance').on('value', (snapshot) => {
+  const newBalance = snapshot.val() || 0;
+  if (typeof balance !== 'undefined') {
+      balance = newBalance; 
+      if (typeof updateUI === 'function') {
+          updateUI(); 
+      }
+  }
+});
+// --- Firebase Add Money Code End ---
+      </script>
 </body>
 </html>
